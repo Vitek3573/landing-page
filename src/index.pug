@@ -1,0 +1,68 @@
+doctype html
+html(lang="ru")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        meta(name="description" content="Современный лендинг с адаптивным дизайном и интерактивными элементами")
+        meta(name="keywords" content="лендинг, адаптивный дизайн, TypeScript, Pug, SCSS")
+        title Modern Landing Page
+        link(rel="preload" href="./assets/images/hero-image.webp" as="image")
+
+    body
+        header.header
+            nav.nav
+                .nav__brand
+                    h1.logo Brand
+                .nav__menu
+                    a.nav__link(href="#features") Возможности
+                    a.nav__link(href="#about") О нас
+                    a.nav__link(href="#contact") Контакты
+
+        main
+            section.hero
+                .hero__content
+                    h1.hero__title Добро пожаловать на наш современный лендинг
+                    p.hero__description Инновационные решения для вашего бизнеса с использованием передовых технологий
+                    button.hero__cta Узнать больше
+                .hero__image
+                    img(src="./assets/images/hero-image.webp" alt="Главное изображение" loading="lazy" width="600" height="400")
+
+            section.features#features
+                .container
+                    h2.section-title Наши возможности
+                    .features__grid
+                        .feature
+                            .feature__icon 🚀
+                            h3.feature__title Быстрая загрузка
+                            p.feature__description Оптимизированная производительность для лучшего пользовательского опыта
+                        .feature
+                            .feature__icon 📱
+                            h3.feature__title Адаптивный дизайн
+                            p.feature__description Идеальное отображение на всех устройствах и размерах экранов
+                        .feature
+                            .feature__icon 🔒
+                            h3.feature__title Безопасность
+                            p.feature__description Надежная защита данных и конфиденциальность пользователей
+
+            section.newsletter
+                .container
+                    h2.newsletter__title Подпишитесь на рассылку
+                    p.newsletter__description Будьте в курсе последних новостей и обновлений
+                    form.newsletter-form#newsletterForm
+                        .form-group
+                            input.form-input(
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Введите ваш email"
+                                required
+                            )
+                            span.error-message#emailError
+                        button.form-button(type="submit") Подписаться
+                        .form-success#formSuccess Спасибо за подписку!
+
+        footer.footer
+            .container
+                p &copy; 2024 Modern Landing Page. Все права защищены.
+
+        script(src="./main.js")

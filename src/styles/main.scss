@@ -1,0 +1,308 @@
+// Variables
+$primary-color: #2563eb;
+$secondary-color: #64748b;
+$success-color: #10b981;
+$error-color: #ef4444;
+$background-color: #ffffff;
+$text-color: #1f2937;
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@mixin responsive($breakpoint) {
+  @if $breakpoint == tablet {
+    @media (min-width: 768px) { @content; }
+  }
+  @if $breakpoint == desktop {
+    @media (min-width: 1024px) { @content; }
+  }
+}
+
+// Base styles
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: $text-color;
+  background-color: $background-color;
+}
+
+.container {
+  @include container;
+}
+
+// Header
+.header {
+  background: $background-color;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav {
+  @include container;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+
+  &__brand {
+    .logo {
+      color: $primary-color;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+  }
+
+  &__menu {
+    display: flex;
+    gap: 2rem;
+
+    @include responsive(tablet) {
+      gap: 3rem;
+    }
+  }
+
+  &__link {
+    text-decoration: none;
+    color: $text-color;
+    font-weight: 500;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $primary-color;
+    }
+  }
+}
+
+// Hero section
+.hero {
+  padding: 8rem 1rem 4rem;
+  @include flex-center;
+  flex-direction: column;
+  text-align: center;
+
+  @include responsive(tablet) {
+    flex-direction: row;
+    text-align: left;
+    padding: 10rem 1rem 6rem;
+  }
+
+  &__content {
+    flex: 1;
+    margin-bottom: 2rem;
+
+    @include responsive(tablet) {
+      margin-bottom: 0;
+      margin-right: 2rem;
+    }
+  }
+
+  &__title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+
+    @include responsive(tablet) {
+      font-size: 3rem;
+    }
+  }
+
+  &__description {
+    font-size: 1.2rem;
+    color: $secondary-color;
+    margin-bottom: 2rem;
+  }
+
+  &__cta {
+    background: $primary-color;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background: darken($primary-color, 10%);
+    }
+  }
+
+  &__image {
+    flex: 1;
+
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+  }
+}
+
+// Features section
+.features {
+  padding: 4rem 1rem;
+  background: #f8fafc;
+
+  .section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+  }
+}
+
+.features__grid {
+  display: grid;
+  gap: 2rem;
+
+  @include responsive(tablet) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.feature {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  &__icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  &__title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: $text-color;
+  }
+
+  &__description {
+    color: $secondary-color;
+  }
+}
+
+// Newsletter section
+.newsletter {
+  padding: 4rem 1rem;
+  background: $primary-color;
+  color: white;
+  text-align: center;
+
+  &__title {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  &__description {
+    margin-bottom: 2rem;
+    opacity: 0.9;
+  }
+}
+
+.newsletter-form {
+  max-width: 400px;
+  margin: 0 auto;
+
+  .form-group {
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+
+    &:focus {
+      outline: 2px solid darken($primary-color, 10%);
+    }
+
+    &.error {
+      outline: 2px solid $error-color;
+    }
+  }
+
+  .error-message {
+    color: $error-color;
+    font-size: 0.875rem;
+    position: absolute;
+    bottom: -1.25rem;
+    left: 0;
+    display: none;
+  }
+
+  .form-button {
+    width: 100%;
+    background: white;
+    color: $primary-color;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: #f1f5f9;
+      transform: translateY(-2px);
+    }
+  }
+
+  .form-success {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: $success-color;
+    border-radius: 8px;
+    display: none;
+  }
+}
+
+// Footer
+.footer {
+  background: $text-color;
+  color: white;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+// Utility classes
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
